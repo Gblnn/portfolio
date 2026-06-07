@@ -80,7 +80,7 @@ export default function Hero() {
         transition={{ duration: 0.8 }}
       >
         A <strong>Front-end</strong>web developer, a <strong>UI/UX</strong>
-        designer and a <strong>3D Artist</strong>until A.I takes over.
+        designer until A.I takes over.
       </motion.p>
     </motion.div>
   );
