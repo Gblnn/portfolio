@@ -53,30 +53,30 @@ export default function Nav() {
   const navItems = ["About", "Work", "Contact"];
 
   return (
-    <motion.div
-      className="nav"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-    >
-      <motion.div
-        className="desktop-nav"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        {navItems.map((item) => (
-          <motion.a
-            key={item}
-            href={`#${item.toLowerCase()}`}
-            className={`nav-link ${
-              activeSection === item.toLowerCase() ? "nav-link-active" : ""
-            }`}
-          >
-            {item}
-          </motion.a>
-        ))}
-      </motion.div>
+    // <motion.div
+    //   className="nav"
+    //   initial={{ opacity: 0 }}
+    //   animate={{ opacity: 1 }}
+    //   transition={{ duration: 0.8 }}
+    // >
+    //   <motion.div
+    //     className="desktop-nav"
+    //     initial={{ opacity: 0 }}
+    //     animate={{ opacity: 1 }}
+    //     transition={{ duration: 0.8 }}
+    //   >
+    //     {navItems.map((item) => (
+    //       <motion.a
+    //         key={item}
+    //         href={`#${item.toLowerCase()}`}
+    //         className={`nav-link ${
+    //           activeSection === item.toLowerCase() ? "nav-link-active" : ""
+    //         }`}
+    //       >
+    //         {item}
+    //       </motion.a>
+    //     ))}
+    //   </motion.div>
 
       {/* <motion.button
         style={{ marginRight: "2rem", marginLeft: "2rem" }}
@@ -93,6 +93,6 @@ export default function Nav() {
           📄 Resume
         </a>
       </motion.button> */}
-    </motion.div>
-  );
+    // </motion.div>
+    );
 }

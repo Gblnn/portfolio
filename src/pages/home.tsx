@@ -1,5 +1,5 @@
 import Hero from "@/components/hero";
-import Nav, { ActiveSectionContext } from "@/components/nav";
+import { ActiveSectionContext } from "@/components/nav";
 import { Mail } from "lucide-react";
 import { useContext } from "react";
 
@@ -11,7 +11,7 @@ export default function Home() {
       <div className="container" style={{}}>
         <div className="scroll-watcher"></div>
         <div style={{ width: "100%", height: "100%" }}>
-          <Nav />
+         
           <div className="mobile-nav">
             {["About", "Work", "Contact"].map((item) => (
               <a
