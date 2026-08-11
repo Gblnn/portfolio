@@ -1,7 +1,6 @@
 import Hero from "@/components/hero";
 import Nav, { ActiveSectionContext } from "@/components/nav";
-import Project from "@/components/project";
-import { CodeSquare, Globe, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { useContext } from "react";
 
 export default function Home() {
@@ -37,7 +36,7 @@ export default function Home() {
           >
             <div style={{ height: "4rem" }}></div>
 
-            <div
+            {/* <div
               className="page-container"
               style={{ width: "100%", height: "100%" }}
             >
@@ -77,9 +76,9 @@ export default function Home() {
                   helps in lead generation and CTR.
                 </p>
               </div>
-            </div>
+            </div> */}
 
-            <div className="project-container" style={{ marginTop: "1rem" }}>
+            {/* <div className="project-container" style={{ marginTop: "1rem" }}>
               <Project
                 img="/ssu-page.png"
                 title="Sohar Star United LLC"
@@ -92,7 +91,7 @@ export default function Home() {
                 title="Wahat Oman"
                 link="https://wahatoman.co"
                 desc="A minimal & simple landing page focussed on brand awareness"
-              />
+              /> */}
 
               {/* <Project
                 img="/coffee.png"
@@ -120,9 +119,9 @@ export default function Home() {
                 title="Blaze"
                 desc="An online store design integrated with Firebase firestore and authentication"
               /> */}
-            </div>
+            {/* </div> */}
 
-            <div className="project-container" style={{ marginTop: "5rem" }}>
+            {/* <div className="project-container" style={{ marginTop: "5rem" }}>
               <div
                 style={{
                   display: "flex",
@@ -169,10 +168,10 @@ export default function Home() {
                   tag="No Preview"
                 />
               </div>
-            </div>
+            </div> */}
 
             {/* New Extras Section */}
-            <div
+            {/* <div
               className="page-container"
               style={{ width: "100%", height: "100%" }}
             >
@@ -199,15 +198,15 @@ export default function Home() {
                   3D Visualizations & Concepts
                 </p>
               </div>
-            </div>
+            </div> */}
 
-            <div className="project-container" style={{ marginTop: "1rem" }}>
+            {/* <div className="project-container" style={{ marginTop: "1rem" }}>
               <Project
                 img={["/renders/interior-1.png", "/renders/interior-2.png"]}
                 title="Interior Design"
                 desc="Minimalist interior design with focus on lighting and materials"
                 imageHeight="250px"
-              />
+              /> */}
 
               {/* <Project
                 img={["/renders/sofa.png"]}
@@ -216,7 +215,7 @@ export default function Home() {
                 imageHeight="250px"
               /> */}
 
-              <Project
+              {/* <Project
                 img={["/LLH.png"]}
                 title="Parking Lot Visualization"
                 desc="3D Visualization of a parking lot civil project"
@@ -254,7 +253,7 @@ export default function Home() {
                 title="Structural Design"
                 desc="Structural design of am Automobile workshop"
                 imageHeight="250px"
-              />
+              /> */}
 
               {/* <Project
                 img={["/renders/attic-1.png", "/renders/attic-3.png"]}
@@ -263,13 +262,13 @@ export default function Home() {
                 imageHeight="250px"
               /> */}
 
-              <Project
+              {/* <Project
                 img={["/renders/cafe-1.png", "/renders/cafe-2.png"]}
                 title="Stylized Interior"
                 desc="Stylized interior design of a cafe"
                 imageHeight="250px"
               />
-            </div>
+            </div> */}
           </div>
 
           <div className="page">

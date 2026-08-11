@@ -78,7 +78,7 @@ export default function Nav() {
         ))}
       </motion.div>
 
-      <motion.button
+      {/* <motion.button
         style={{ marginRight: "2rem", marginLeft: "2rem" }}
         className="blue btn"
         initial={{ opacity: 0 }}
@@ -92,7 +92,7 @@ export default function Nav() {
         >
           📄 Resume
         </a>
-      </motion.button>
+      </motion.button> */}
     </motion.div>
   );
 }
