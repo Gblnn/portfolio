@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { useEffect, useState, createContext, useContext } from "react";
+import { createContext, useEffect, useState } from "react";
 
 // Create a context to share the active section
 export const ActiveSectionContext = createContext<{
@@ -49,8 +48,6 @@ export function ActiveSectionProvider({
 }
 
 export default function Nav() {
-  const { activeSection } = useContext(ActiveSectionContext);
-  const navItems = ["About", "Work", "Contact"];
 
   return (
     // <motion.div

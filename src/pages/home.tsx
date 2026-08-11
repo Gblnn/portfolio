@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <div className="container" style={{}}>
-        <div className="scroll-watcher"></div>
+        
         <div style={{ width: "100%", height: "100%" }}>
          
           <div className="mobile-nav">
@@ -35,6 +35,10 @@ export default function Home() {
             style={{ border: "", width: "100%", height: "fit-content" }}
           >
             <div style={{ height: "4rem" }}></div>
+
+           
+              <img src="/city.png"/>
+            
 
             {/* <div
               className="page-container"
