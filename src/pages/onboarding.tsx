@@ -40,35 +40,29 @@ const QUESTIONS: QuizQuestion[] = [
         label: "Both Website & Software",
         hint: "Public-facing website paired with a custom application",
       },
-      {
-        label: "Not Sure Yet",
-        hint: "I have a goal in mind and need help choosing the right approach",
-      },
+
     ],
   },
-  {
-    id: "stage",
-    question: "What stage is the project currently in?",
-    subtitle: "This helps determine how we kick things off.",
-    options: [
-      {
-        label: "Starting from Scratch",
-        hint: "Brand new idea, no existing site or codebase yet",
-      },
-      {
-        label: "Redesign or Rebuild",
-        hint: "Replacing or modernizing an outdated website or tool",
-      },
-      {
-        label: "Extending an Existing Product",
-        hint: "Adding new features, integrations, or performance fixes",
-      },
-      {
-        label: "Designs / Specs Ready",
-        hint: "Wireframes, Figma files, or technical specs are prepared",
-      },
-    ],
-  },
+  // {
+  //   id: "stage",
+  //   question: "What stage is the project currently in?",
+  //   subtitle: "This helps determine how we kick things off.",
+  //   options: [
+  //     {
+  //       label: "Starting from Scratch",
+  //       hint: "Brand new idea, no existing site or codebase yet",
+  //     },
+  //     {
+  //       label: "Redesign or Rebuild",
+  //       hint: "Replacing or modernizing an outdated website or tool",
+  //     },
+
+  //     {
+  //       label: "Designs / Specs Ready",
+  //       hint: "Wireframes, Figma files, or technical specs are prepared",
+  //     },
+  //   ],
+  // },
   {
     id: "goal",
     question: "What is your main goal for this project?",

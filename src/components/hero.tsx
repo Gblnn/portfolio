@@ -27,7 +27,7 @@ export default function Hero() {
     <section id="about" className="hero-section">
       <div className="hero-bg-media" aria-hidden="true">
         <img
-          src="/bliss-night.png"
+          src="/glass_ball.png"
           alt=""
           className="hero-bg-image"
         />
@@ -43,7 +43,7 @@ export default function Hero() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
 
-            <h1 className="hero-title">
+            <h1 style={{ fontWeight: "500" }} className="hero-title">
               Digital products built for{" "}
               <span className="hero-title-accent">clarity, speed,</span> and
               lasting impact.
