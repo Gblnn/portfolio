@@ -1,90 +1,90 @@
-import { Link } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import ImageCarousel from "./ImageCarousel";
 
-interface Props {
+export interface ProjectItem {
+  id: string;
   title: string;
-  desc?: string;
-  img: string | string[];
+  category: "Website Development" | "Software Development";
+  desc: string;
+  tags: string[];
+  img?: string;
   link?: string;
-  github?: string;
-  imageHeight?: string;
-  tag?: string;
+  previewLabel?: string;
 }
 
-export default function Project(props: Props) {
+export default function Project({
+  title,
+  category,
+  desc,
+  tags,
+  img,
+  link,
+  previewLabel,
+}: ProjectItem) {
   return (
-    <motion.div
-      className="project"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      style={{ border: "1px solid rgba(150 150 150/ 40%)" }}
+    <motion.article
+      layout
+      className="project-card"
+      initial={{ opacity: 0, y: 14, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
     >
-      <div style={{ width: "100%" }}>
-        <div style={{ padding: "1rem" }}>
-          {Array.isArray(props.img) ? (
-            <ImageCarousel images={props.img} height={props.imageHeight} />
-          ) : (
-            <a href={props.link} target="_blank">
-              <motion.img
-                loading="lazy"
-                style={{
-                  width: "100%",
-                  height: props.imageHeight || "auto",
-                  objectFit: "cover",
-                  borderRadius: "0.4rem",
-                  display: "block",
-                }}
-                src={props.img}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.8 }}
+      <div className="project-preview">
+        {img ? (
+          <img
+            src={img}
+            alt={title}
+            loading="lazy"
+            className="project-preview-img"
+          />
+        ) : (
+          <div className="mockup-frame" aria-hidden="true">
+            <div className="mockup-topbar">
+              <span className="mockup-dot" />
+              <span className="mockup-dot" />
+              <span className="mockup-dot" />
+              <span
+                className="mockup-bar"
+                style={{ width: "42%", marginLeft: "0.4rem" }}
               />
-            </a>
-          )}
+            </div>
+            <div className="mockup-block">
+              <span>{previewLabel || "Project Preview Placeholder"}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="project-body">
+        <div className="project-top">
+          <span className="project-category">{category}</span>
         </div>
 
-        <div style={{ padding: "0 1.2rem 1.2rem" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              marginBottom: "0.5rem",
-            }}
-          >
-            <a
-              className="project-link"
-              style={{ textDecoration: "none" }}
-              href={props.link}
-              target="_blank"
-            >
-              <h3>{props.title}</h3>
-            </a>
-            {props.tag ? (
-              <p style={{ fontSize: "0.7rem", marginLeft: "0.25rem" }}>
-                {props.tag}
-              </p>
-            ) : (
-              <Link width="1rem" />
-            )}
+        <h3 className="project-title">{title}</h3>
+        <p className="project-desc">{desc}</p>
+
+        <div className="project-footer">
+          <div className="project-tags">
+            {tags.map((tag) => (
+              <span key={tag} className="pill-tag">
+                {tag}
+              </span>
+            ))}
           </div>
 
-          <motion.p
-            style={{
-              fontSize: "0.8rem",
-              lineHeight: "1.5",
-              color: "var(--color-text)",
-            }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
+          <a
+            href={link || "#contact"}
+            target={link ? "_blank" : undefined}
+            rel={link ? "noopener noreferrer" : undefined}
+            className="project-link-btn"
           >
-            {props.desc}
-          </motion.p>
+            <span>{link ? "View Project" : "Details"}</span>
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }

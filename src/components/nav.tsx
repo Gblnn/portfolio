@@ -1,12 +1,19 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
-// Create a context to share the active section
+const NAV_ITEMS = [
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
+  { id: "contact", label: "Contact" },
+];
+
 export const ActiveSectionContext = createContext<{
   activeSection: string;
   setActiveSection: (section: string) => void;
 }>({
   activeSection: "about",
-  setActiveSection: () => {},
+  setActiveSection: () => { },
 });
 
 export function ActiveSectionProvider({
@@ -26,13 +33,14 @@ export function ActiveSectionProvider({
         });
       },
       {
-        rootMargin: "-50% 0px -50% 0px", // Trigger when section is in middle of viewport
+        rootMargin: "-45% 0px -45% 0px",
         threshold: 0,
       }
     );
 
-    // Observe all sections
-    const sections = document.querySelectorAll("#about, #work, #contact");
+    const sections = document.querySelectorAll(
+      "#about, #services, #work, #contact"
+    );
     sections.forEach((section) => observer.observe(section));
 
     return () => {
@@ -48,48 +56,65 @@ export function ActiveSectionProvider({
 }
 
 export default function Nav() {
+  const { activeSection } = useContext(ActiveSectionContext);
 
   return (
-    // <motion.div
-    //   className="nav"
-    //   initial={{ opacity: 0 }}
-    //   animate={{ opacity: 1 }}
-    //   transition={{ duration: 0.8 }}
-    // >
-    //   <motion.div
-    //     className="desktop-nav"
-    //     initial={{ opacity: 0 }}
-    //     animate={{ opacity: 1 }}
-    //     transition={{ duration: 0.8 }}
-    //   >
-    //     {navItems.map((item) => (
-    //       <motion.a
-    //         key={item}
-    //         href={`#${item.toLowerCase()}`}
-    //         className={`nav-link ${
-    //           activeSection === item.toLowerCase() ? "nav-link-active" : ""
-    //         }`}
-    //       >
-    //         {item}
-    //       </motion.a>
-    //     ))}
-    //   </motion.div>
+    <>
+      <header className="site-nav">
+        <div className="site-nav-inner">
+          <a href="#about" className="brand-mark">
+            <span>Gblnn</span>
+            <span className="brand-dot" aria-hidden="true" />
+          </a>
 
-      {/* <motion.button
-        style={{ marginRight: "2rem", marginLeft: "2rem" }}
-        className="blue btn"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
+          <nav className="desktop-links" aria-label="Primary">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${activeSection === item.id ? "nav-link-active" : ""
+                  }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a href="#contact" className="btn-primary btn-sm nav-cta">
+            Start a Project
+          </a>
+        </div>
+      </header>
+
+      <motion.nav
+        className="mobile-nav"
+        aria-label="Mobile"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
       >
-        <a
-          style={{ color: "white" }}
-          href="https://drive.google.com/file/d/1thWn_BxtRu75wZ1On0oM35iN_oKGsPEy/view?usp=sharing"
-          target="_blank"
-        >
-          📄 Resume
-        </a>
-      </motion.button> */}
-    // </motion.div>
-    );
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`mobile-nav-item ${
+                isActive ? "mobile-nav-item-active" : ""
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-nav-pill"
+                  className="mobile-nav-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="mobile-nav-label">{item.label}</span>
+            </a>
+          );
+        })}
+      </motion.nav>
+    </>
+  );
 }

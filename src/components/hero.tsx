@@ -1,86 +1,83 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+
+const PILLARS = [
+  {
+    num: "01",
+    title: "Website Development",
+    desc: "Fast, responsive sites crafted to build trust and convert visitors.",
+    href: "#work",
+  },
+  {
+    num: "02",
+    title: "Software Development",
+    desc: "Custom web apps, dashboards, and APIs tailored to your workflow.",
+    href: "#work",
+  },
+  {
+    num: "03",
+    title: "Direct Collaboration",
+    desc: "Clear scope, thoughtful design, and reliable delivery from start to launch.",
+    href: "#contact",
+  },
+];
 
 export default function Hero() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      style={{
-        display: "flex",
-        flexFlow: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "1rem",
-      }}
-    >
-      {/* <img
-        src="/Untitled.png"
-        style={{
-          width: "5rem",
-          height: "4.9rem",
-          borderRadius: "50%",
-          objectFit: "cover",
-        }}
-      /> */}
-      <motion.div
-        style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "1.25rem",
-            fontWeight: 600,
-            color: "var(--clr-slate600)",
-          }}
-        >
-          👋Hi, I'm
-        </p>
-      </motion.div>
+    <section id="about" className="hero-section">
+      <div className="hero-grid-bg" aria-hidden="true" />
 
-      <motion.h1
-        className="heading"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        GOKUL NATH
-      </motion.h1>
+      <div className="section-container">
+        <div className="hero-layout">
+          <motion.div
+            className="hero-main"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          >
 
-      <div
-        style={{
-          width: "35ch",
-          height: "35ch",
-          background: "var(--nav-color)",
-          position: "absolute",
-          zIndex: "-1",
-          backdropFilter: "blur(35px)",
-          borderRadius: "50%",
-        }}
-      />
+            <h1 className="hero-title">
+              Digital products built for{" "}
+              <span className="hero-title-accent">clarity, speed,</span> and
+              lasting impact.
+            </h1>
 
-      <div
-        style={{
-          width: "20ch",
-          height: "20ch",
-          background: "rgba(79 70 229/75%)",
-          position: "absolute",
-          zIndex: "-2",
-          borderRadius: "50%",
-        }}
-      />
+            <p className="hero-desc">
+              I partner with founders and businesses to design and engineer
+              high-converting websites and dependable custom software.
+            </p>
 
-      <motion.p
-        style={{ textAlign: "center", width: "90%" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-       
-      </motion.p>
-    </motion.div>
+            <div className="hero-actions">
+              <a href="#work" className="btn-primary">
+                <span>View Portfolio</span>
+                <ArrowRight size={17} />
+              </a>
+              <a href="#contact" className="btn-secondary">
+                <span>Start a Conversation</span>
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.aside
+            className="hero-panel"
+            aria-label="Core capabilities"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
+          >
+            {PILLARS.map((item) => (
+              <a key={item.num} href={item.href} className="hero-pillar">
+                <div className="hero-pillar-head">
+                  <span className="hero-pillar-num">{item.num}</span>
+                  <ArrowUpRight size={15} className="hero-pillar-arrow" />
+                </div>
+                <h2 className="hero-pillar-title">{item.title}</h2>
+                <p className="hero-pillar-desc">{item.desc}</p>
+              </a>
+            ))}
+          </motion.aside>
+        </div>
+      </div>
+    </section>
   );
 }

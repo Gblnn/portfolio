@@ -1,327 +1,273 @@
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Code2, Globe, Mail } from "lucide-react";
 import Hero from "@/components/hero";
-import { ActiveSectionContext } from "@/components/nav";
-import { Mail } from "lucide-react";
-import { useContext } from "react";
+import Nav from "@/components/nav";
+import Project, { ProjectItem } from "@/components/project";
+
+type FilterOption = "All" | "Website Development" | "Software Development";
+
+const FILTER_OPTIONS: FilterOption[] = [
+  "All",
+  "Website Development",
+  "Software Development",
+];
+
+// Replace these placeholder items with your real projects later.
+const PROJECTS: ProjectItem[] = [
+  {
+    id: "web-1",
+    title: "Modern SaaS Marketing Website",
+    category: "Website Development",
+    desc: "Placeholder description: Designed and built a high-converting landing page and CMS-backed blog with fast page loads and clean mobile responsiveness.",
+    tags: ["React", "TypeScript", "SEO"],
+    previewLabel: "Website Screenshot Placeholder",
+  },
+  {
+    id: "web-2",
+    title: "E-Commerce Storefront & Checkout",
+    category: "Website Development",
+    desc: "Placeholder description: Custom storefront focused on effortless product discovery, streamlined cart flow, and Stripe payment integration.",
+    tags: ["Next.js", "Stripe", "UI/UX"],
+    previewLabel: "Storefront Preview Placeholder",
+  },
+  {
+    id: "sw-1",
+    title: "Operations & Client Portal",
+    category: "Software Development",
+    desc: "Placeholder description: Full-stack web application for managing client requests, invoices, and real-time project milestones in one place.",
+    tags: ["TypeScript", "Node.js", "PostgreSQL"],
+    previewLabel: "Dashboard UI Placeholder",
+  },
+  {
+    id: "sw-2",
+    title: "Automated Reporting & API Service",
+    category: "Software Development",
+    desc: "Placeholder description: Custom backend service that syncs third-party data sources and generates scheduled PDF/CSV reports for stakeholders.",
+    tags: ["Python", "REST API", "Automation"],
+    previewLabel: "Software Architecture Placeholder",
+  },
+];
+
+const SERVICES = [
+  {
+    icon: Globe,
+    title: "Website Development",
+    desc: "Clean, responsive websites built to present your brand clearly, load fast on every device, and turn visitors into inquiries.",
+    items: ["Company Websites", "Landing Pages", "E-Commerce", "Performance & SEO"],
+  },
+  {
+    icon: Code2,
+    title: "Software Development",
+    desc: "Tailored web applications, internal dashboards, and APIs engineered to automate workflows and solve real business problems.",
+    items: ["Web Applications", "Client Portals", "REST APIs", "Workflow Automation"],
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    step: "01",
+    title: "Discovery & Scope",
+    desc: "We align on your goals, timeline, and core requirements so there are no surprises.",
+  },
+  {
+    step: "02",
+    title: "Design & Build",
+    desc: "I craft a clean interface and reliable codebase with regular progress check-ins.",
+  },
+  {
+    step: "03",
+    title: "Launch & Support",
+    desc: "Smooth deployment, thorough testing, and ongoing support as your needs grow.",
+  },
+];
 
 export default function Home() {
-  const { activeSection } = useContext(ActiveSectionContext);
+  const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === activeFilter);
 
   return (
-    <>
-      <div className="container" style={{}}>
-        
-        <div style={{ width: "100%", height: "100%" }}>
-         
-          <div className="mobile-nav">
-            {["About", "Work", "Contact"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className={`nav-item ${
-                  activeSection === item.toLowerCase() ? "nav-item-active" : ""
-                }`}
-              >
-                {item}
-              </a>
-            ))}
-          </div>
-          <div id="about" className="page">
-            <Hero />
-          </div>
+    <div className="portfolio-shell">
+      <div className="ambient-glow" aria-hidden="true" />
+      <Nav />
 
-          <div
-            id="work"
-            className="page"
-            style={{ border: "", width: "100%", height: "fit-content" }}
-          >
-            <div style={{ height: "4rem" }}></div>
+      <main>
+        <Hero />
 
-           
-              <img src="/city.png"/>
-            
-
-            {/* <div
-              className="page-container"
-              style={{ width: "100%", height: "100%" }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexFlow: "column",
-                  gap: "",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <h2 style={{ textAlign: "center" }}>💼What I do</h2>
-                <br />
-                <br />
-                <br />
-                <h2
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <Globe color="slateblue" />
-                  Landing Pages
-                </h2>
-                <p
-                  style={{
-                    fontSize: "0.8rem",
-                    textAlign: "center",
-                    padding: "0 2rem",
-                    marginTop: "0.5rem",
-                    marginBottom: "2rem",
-                  }}
-                >
-                  Landing pages improve online brand presence and visibility,
-                  helps in lead generation and CTR.
-                </p>
-              </div>
-            </div> */}
-
-            {/* <div className="project-container" style={{ marginTop: "1rem" }}>
-              <Project
-                img="/ssu-page.png"
-                title="Sohar Star United LLC"
-                link="https://soharstar.com"
-                desc="A clean & feature rich landing page focussed on lead generation "
-              />
-
-              <Project
-                img="/wo-page.png"
-                title="Wahat Oman"
-                link="https://wahatoman.co"
-                desc="A minimal & simple landing page focussed on brand awareness"
-              /> */}
-
-              {/* <Project
-                img="/coffee.png"
-                title="Coffee"
-                link="https://coffee-dark.netlify.app"
-                desc="A minimalistic social media app to practice Firebase CRUD"
-              />
-
-              <Project
-                img="/dashboard.png"
-                title="Dashboard"
-                link="https://dashboard-nine.netlify.app"
-                desc="A clean dashboard design to practice responsive design"
-              /> */}
-
-              {/* <Project
-                img="/university-page.png"
-                title="Landing Page"
-                link="https://hw-page.netlify.app"
-                desc="A design recreation of HW university landing page written in React and TypeScript"
-              /> */}
-
-              {/* <Project
-                img="/blaze-page.png"
-                title="Blaze"
-                desc="An online store design integrated with Firebase firestore and authentication"
-              /> */}
-            {/* </div> */}
-
-            {/* <div className="project-container" style={{ marginTop: "5rem" }}>
-              <div
-                style={{
-                  display: "flex",
-                  flexFlow: "column",
-                  gap: "",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <h1
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <CodeSquare color="salmon" />
-                  PWAs
-                </h1>
-                <p
-                  style={{
-                    fontSize: "0.8rem",
-                    textAlign: "center",
-                    padding: "0 2rem",
-                    marginTop: "0.25rem",
-                  }}
-                >
-                  PWAs are installable standalone web apps designed to run on
-                  any device natively.
-                </p>
-              </div>
-
-              <div className="project-container">
-                <Project
-                  img="pointsale.png"
-                  title="PointSale"
-                  desc="A cloud-based, full fledged point of sale application with offline support."
-                  tag="No Preview"
-                />
-                <Project
-                  img="/timelog.png"
-                  title="Time Logger"
-                  desc="Designed to log shift start, end times, with location data for scenarios where a fixed biometric device is not feasible."
-                  tag="No Preview"
-                />
-              </div>
-            </div> */}
-
-            {/* New Extras Section */}
-            {/* <div
-              className="page-container"
-              style={{ width: "100%", height: "100%" }}
-            >
-              <div
-                style={{
-                  marginTop: "5rem",
-                  marginBottom: "2.5rem",
-                  display: "flex",
-                  justifyContent: "center",
-                  flexFlow: "column",
-                  alignItems: "center",
-                  gap: "",
-                }}
-              >
-                <h2 style={{ textAlign: "center" }}>🎨 Renders</h2>
-                <p
-                  style={{
-                    fontSize: "0.8rem",
-                    textAlign: "center",
-                    padding: "0 2rem",
-                    marginTop: "0.25rem",
-                  }}
-                >
-                  3D Visualizations & Concepts
-                </p>
-              </div>
-            </div> */}
-
-            {/* <div className="project-container" style={{ marginTop: "1rem" }}>
-              <Project
-                img={["/renders/interior-1.png", "/renders/interior-2.png"]}
-                title="Interior Design"
-                desc="Minimalist interior design with focus on lighting and materials"
-                imageHeight="250px"
-              /> */}
-
-              {/* <Project
-                img={["/renders/sofa.png"]}
-                title="Product Visualization"
-                desc="Product rendering showcasing materials and environmental lighting"
-                imageHeight="250px"
-              /> */}
-
-              {/* <Project
-                img={["/LLH.png"]}
-                title="Parking Lot Visualization"
-                desc="3D Visualization of a parking lot civil project"
-                imageHeight="250px"
-              />
-
-              <Project
-                img={[
-                  "/renders/office-1.png",
-
-                  "/renders/office-3.png",
-                  "/renders/office-4.png",
-                ]}
-                title="Office Space"
-                desc="Interior design layout of an office space"
-                imageHeight="250px"
-              />
-
-              <Project
-                img={[
-                  "/renders/mak-1.png",
-
-                  "/renders/mak-3.png",
-
-                  "/renders/view_1.png",
-                  "/renders/mak-4.png",
-                ]}
-                title="Chemical Plant Visualization"
-                desc="Exterior architectural visualization of an upcoming project"
-                imageHeight="250px"
-              />
-
-              <Project
-                img={["/renders/garage-1.png", "/renders/attic-2.png"]}
-                title="Structural Design"
-                desc="Structural design of am Automobile workshop"
-                imageHeight="250px"
-              /> */}
-
-              {/* <Project
-                img={["/renders/attic-1.png", "/renders/attic-3.png"]}
-                title="Concept Design"
-                desc="Attic workshop design concept with focus on lighting and materials"
-                imageHeight="250px"
-              /> */}
-
-              {/* <Project
-                img={["/renders/cafe-1.png", "/renders/cafe-2.png"]}
-                title="Stylized Interior"
-                desc="Stylized interior design of a cafe"
-                imageHeight="250px"
-              />
-            </div> */}
-          </div>
-
-          <div className="page">
-            <div
-              style={{
-                display: "flex",
-                flexFlow: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "2rem",
-              }}
-            >
-              <h1 id="contact">Get in touch</h1>
-
-              <p className="desc" style={{ textAlign: "center" }}>
-                Whether you are starting a project, have inquiries or just want
-                to say hi, my inbox is always open. Feel free to reach out and I
-                will get back to you as soon as possible
+        {/* Services Section */}
+        <section id="services" className="section-block">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-eyebrow">What I Do</span>
+              <h2 className="section-title">
+                Focused on two things done well.
+              </h2>
+              <p className="section-subtitle">
+                Whether you need a sharp online presence or custom software to
+                run your operations, I keep the process straightforward.
               </p>
+            </div>
 
-              {/* <div style={{ display: "flex", gap: "1.5rem" }}>
-                <a href="https://github.com/Gblnn" target="_blank">
-                  <Github />
-                </a>
-                <a href="https://linkedin.com/in/gokulnathiel" target="_blank">
-                  <Linkedin />
-                </a>
-              </div> */}
-
-              <button className="red btn">
-                <a
-                  style={{
-                    color: "white",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                  href="mailto:Gokul.nathiel2305@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferer"
-                >
-                  <Mail width={"1rem"} />
-                  Reach out
-                </a>
-              </button>
+            <div className="services-grid">
+              {SERVICES.map((service) => {
+                const Icon = service.icon;
+                return (
+                  <div key={service.title} className="service-card">
+                    <div className="service-icon">
+                      <Icon size={22} />
+                    </div>
+                    <h3 className="service-title">{service.title}</h3>
+                    <p className="service-desc">{service.desc}</p>
+                    <ul className="service-list">
+                      {service.items.map((item) => (
+                        <li key={item} className="pill-tag">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
+        </section>
+
+        {/* Selected Work Section */}
+        <section id="work" className="section-block">
+          <div className="section-container">
+            <div className="work-header-row">
+              <div className="section-header">
+                <span className="section-eyebrow">Selected Work</span>
+                <h2 className="section-title">Recent projects</h2>
+                <p className="section-subtitle">
+                  A curated mix of website and software projects. Placeholder
+                  cards below are ready for your real case studies.
+                </p>
+              </div>
+
+              <div className="filter-tabs" role="tablist" aria-label="Project categories">
+                {FILTER_OPTIONS.map((option) => {
+                  const isActive = activeFilter === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveFilter(option)}
+                      className={`filter-tab ${
+                        isActive ? "filter-tab-active" : ""
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="work-filter-pill"
+                          className="filter-tab-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 32,
+                          }}
+                        />
+                      )}
+                      <span className="filter-tab-label">
+                        {option === "All"
+                          ? "All"
+                          : option === "Website Development"
+                          ? "Websites"
+                          : "Software"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <motion.div layout className="projects-grid">
+              <AnimatePresence mode="popLayout">
+                {filteredProjects.map((project) => (
+                  <Project key={project.id} {...project} />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Process Section */}
+        <section className="section-block">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-eyebrow">How We Work</span>
+              <h2 className="section-title">Simple, predictable delivery</h2>
+            </div>
+
+            <div className="process-grid">
+              {PROCESS_STEPS.map((item) => (
+                <div key={item.step} className="process-card">
+                  <div className="process-step">{item.step}</div>
+                  <h3 className="process-title">{item.title}</h3>
+                  <p className="process-desc">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="section-block">
+          <div className="section-container">
+            <div className="contact-card">
+              <span className="section-eyebrow">Get in Touch</span>
+              <h2 className="section-title">Have a project in mind?</h2>
+              <p className="section-subtitle">
+                Tell me a bit about what you&apos;re building and your timeline.
+                I&apos;ll get back to you within 24 hours.
+              </p>
+
+              <div className="contact-actions">
+                <a
+                  href="mailto:hello@yourdomain.com"
+                  className="btn-primary"
+                >
+                  <Mail size={17} />
+                  <span>Send an Email</span>
+                </a>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="section-container footer-inner">
+          <span>&copy; {new Date().getFullYear()} YourName. All rights reserved.</span>
+          <div className="footer-links">
+            <a href="#about">Back to top</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
-      </div>
-    </>
+      </footer>
+    </div>
   );
 }
