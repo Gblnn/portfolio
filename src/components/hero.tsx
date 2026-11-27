@@ -25,7 +25,14 @@ const PILLARS = [
 export default function Hero() {
   return (
     <section id="about" className="hero-section">
-      <div className="hero-grid-bg" aria-hidden="true" />
+      <div className="hero-bg-media" aria-hidden="true">
+        <img
+          src="/bliss-night.png"
+          alt=""
+          className="hero-bg-image"
+        />
+        <div className="hero-bg-overlay" />
+      </div>
 
       <div className="section-container">
         <div className="hero-layout">
@@ -43,7 +50,7 @@ export default function Hero() {
             </h1>
 
             <p className="hero-desc">
-              I partner with founders and businesses to design and engineer
+              We partner with founders and businesses to design and engineer
               high-converting websites and dependable custom software.
             </p>
 

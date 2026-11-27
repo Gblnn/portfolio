@@ -1,39 +1,43 @@
 :root {
   color-scheme: light dark;
-  --bg-primary: #fafafa;
+  --bg-primary: #f6f7f9;
   --bg-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: rgba(79, 70, 229, 0.08);
-  --nav-bg: rgba(250, 250, 250, 0.82);
-  --status-dot: #10b981;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --bg-subtle: #eceff3;
+  --text-primary: #0b1017;
+  --text-secondary: #434d59;
+  --text-muted: #64707d;
+  --border-subtle: rgba(11, 16, 23, 0.08);
+  --border-strong: rgba(11, 16, 23, 0.18);
+  --accent: #0b1017;
+  --accent-fg: #ffffff;
+  --accent-hover: #1e293b;
+  --accent-text: #0b1017;
+  --accent-soft: rgba(11, 16, 23, 0.07);
+  --accent-glow: rgba(11, 16, 23, 0.22);
+  --nav-bg: rgba(246, 247, 249, 0.84);
+  --shadow-sm: 0 1px 2px rgba(10, 15, 20, 0.05);
+  --shadow-md: 0 14px 34px -8px rgba(10, 15, 20, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #070b14;
-    --bg-elevated: #0f1624;
-    --bg-subtle: #161f33;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --border-subtle: rgba(148, 163, 184, 0.12);
-    --border-strong: rgba(148, 163, 184, 0.24);
-    --accent: #6366f1;
-    --accent-hover: #818cf8;
-    --accent-soft: rgba(99, 102, 241, 0.14);
-    --nav-bg: rgba(7, 11, 20, 0.8);
-    --status-dot: #34d399;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    --bg-primary: #070b11;
+    --bg-elevated: #0e151f;
+    --bg-subtle: #16202e;
+    --text-primary: #ffffff;
+    --text-secondary: #a1aebc;
+    --text-muted: #6d7c8c;
+    --border-subtle: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --accent: #ffffff;
+    --accent-fg: #070b11;
+    --accent-hover: #e2e8f0;
+    --accent-text: #ffffff;
+    --accent-soft: rgba(255, 255, 255, 0.1);
+    --accent-glow: rgba(255, 255, 255, 0.25);
+    --nav-bg: rgba(7, 11, 17, 0.8);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.6);
   }
 }
 

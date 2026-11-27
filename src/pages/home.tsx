@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Code2, Globe, Mail } from "lucide-react";
 import Hero from "@/components/hero";
 import Nav from "@/components/nav";
 import Project, { ProjectItem } from "@/components/project";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Code2, Globe, Mail } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 type FilterOption = "All" | "Website Development" | "Software Development";
 
@@ -73,7 +74,7 @@ const PROCESS_STEPS = [
   {
     step: "02",
     title: "Design & Build",
-    desc: "I craft a clean interface and reliable codebase with regular progress check-ins.",
+    desc: "We craft a clean interface and reliable codebase with regular progress check-ins.",
   },
   {
     step: "03",
@@ -102,13 +103,13 @@ export default function Home() {
         <section id="services" className="section-block">
           <div className="section-container">
             <div className="section-header">
-              <span className="section-eyebrow">What I Do</span>
+              <span className="section-eyebrow">What We Do</span>
               <h2 className="section-title">
                 Focused on two things done well.
               </h2>
               <p className="section-subtitle">
                 Whether you need a sharp online presence or custom software to
-                run your operations, I keep the process straightforward.
+                run your operations, we keep the process straightforward.
               </p>
             </div>
 
@@ -141,7 +142,7 @@ export default function Home() {
           <div className="section-container">
             <div className="work-header-row">
               <div className="section-header">
-                <span className="section-eyebrow">Selected Work</span>
+                <span className="section-eyebrow">Portfolio</span>
                 <h2 className="section-title">Recent projects</h2>
                 <p className="section-subtitle">
                   A curated mix of website and software projects. Placeholder
@@ -159,9 +160,8 @@ export default function Home() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveFilter(option)}
-                      className={`filter-tab ${
-                        isActive ? "filter-tab-active" : ""
-                      }`}
+                      className={`filter-tab ${isActive ? "filter-tab-active" : ""
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -178,8 +178,8 @@ export default function Home() {
                         {option === "All"
                           ? "All"
                           : option === "Website Development"
-                          ? "Websites"
-                          : "Software"}
+                            ? "Websites"
+                            : "Software"}
                       </span>
                     </button>
                   );
@@ -224,33 +224,21 @@ export default function Home() {
               <span className="section-eyebrow">Get in Touch</span>
               <h2 className="section-title">Have a project in mind?</h2>
               <p className="section-subtitle">
-                Tell me a bit about what you&apos;re building and your timeline.
-                I&apos;ll get back to you within 24 hours.
+                Tell us a bit about what you&apos;re building and your timeline.
+                We&apos;ll get back to you within 24 hours.
               </p>
 
               <div className="contact-actions">
+                <Link to="/onboarding" className="btn-primary">
+                  <span>Start a Project</span>
+                  <ArrowRight size={17} />
+                </Link>
                 <a
                   href="mailto:hello@yourdomain.com"
-                  className="btn-primary"
+                  className="btn-secondary"
                 >
                   <Mail size={17} />
                   <span>Send an Email</span>
-                </a>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  LinkedIn
                 </a>
               </div>
             </div>
@@ -260,11 +248,9 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="section-container footer-inner">
-          <span>&copy; {new Date().getFullYear()} YourName. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Gblnn. All rights reserved.</span>
           <div className="footer-links">
-            <a href="#about">Back to top</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
+            <Link to="/legal">Legal &amp; Policies</Link>
           </div>
         </div>
       </footer>

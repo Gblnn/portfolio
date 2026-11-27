@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -80,9 +81,9 @@ export default function Nav() {
             ))}
           </nav>
 
-          <a href="#contact" className="btn-primary btn-sm nav-cta">
+          <Link to="/onboarding" className="btn-primary btn-sm nav-cta">
             Start a Project
-          </a>
+          </Link>
         </div>
       </header>
 
