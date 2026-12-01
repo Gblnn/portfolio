@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const PILLARS = [
   {
@@ -27,7 +27,7 @@ export default function Hero() {
     <section id="about" className="hero-section">
       <div className="hero-bg-media" aria-hidden="true">
         <img
-          src="/glass_ball.png"
+          src="/glass-donut.png"
           alt=""
           className="hero-bg-image"
         />
@@ -55,9 +55,11 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <a href="#work" className="btn-primary">
-                <span>View Portfolio</span>
-                <ArrowRight size={17} />
+              <a
+                // style={{ background: "salmon" }} 
+                href="#work" className="btn-primary">
+                <span>Get Started</span>
+                <ArrowUpRight size={17} />
               </a>
               <a href="#contact" className="btn-secondary">
                 <span>Start a Conversation</span>

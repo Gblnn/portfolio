@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -81,8 +82,11 @@ export default function Nav() {
             ))}
           </nav>
 
-          <Link to="/onboarding" className="btn-primary btn-sm nav-cta">
+          <Link to="/onboarding"
+            style={{ background: 'crimson', color: "white" }}
+            className="btn-primary btn-sm nav-cta">
             Start a Project
+            <ArrowUpRight size={18} />
           </Link>
         </div>
       </header>
@@ -100,9 +104,8 @@ export default function Nav() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`mobile-nav-item ${
-                isActive ? "mobile-nav-item-active" : ""
-              }`}
+              className={`mobile-nav-item ${isActive ? "mobile-nav-item-active" : ""
+                }`}
             >
               {isActive && (
                 <motion.span

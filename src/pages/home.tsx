@@ -2,7 +2,7 @@ import Hero from "@/components/hero";
 import Nav from "@/components/nav";
 import Project, { ProjectItem } from "@/components/project";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Code2, Globe, Mail } from "lucide-react";
+import { ArrowUpRight, Code2, Globe, Mail } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -93,7 +93,9 @@ export default function Home() {
 
   return (
     <div className="portfolio-shell">
+
       <div className="ambient-glow" aria-hidden="true" />
+
       <Nav />
 
       <main>
@@ -231,7 +233,7 @@ export default function Home() {
               <div className="contact-actions">
                 <Link to="/onboarding" className="btn-primary">
                   <span>Start a Project</span>
-                  <ArrowRight size={17} />
+                  <ArrowUpRight size={17} />
                 </Link>
                 <a
                   href="mailto:hello@yourdomain.com"
